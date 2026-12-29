@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=LXGW+Marker+Gothic&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -42,6 +42,7 @@
   </div>
   <div class="enter">
     <a class="gate" href="https://play.dotraworld.com/" aria-describedby="devices">進入 Dotra World</a>
+    <img class="arm" src="img/arm.png" width="1880" height="200" alt="">
     <div class="bubble">
       <svg viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true"><path d="M44 46C52 18 96 6 150 6c62 0 104 20 104 53s-44 55-106 55c-54 0-94-15-104-41C32 74 16 73 3 66c16-3 30-10 41-20z"/></svg>
       <p id="devices">手機、平板、<br>電腦都能玩！</p>
@@ -56,7 +57,13 @@
   <div class="mobile-text">
     <h2>遊玩手機遊戲</h2>
     <p>從漫畫走出來的兩個小遊戲：一個躲盲蟒，一個打爵士鼓。用手機或平板打開瀏覽器就能玩。</p>
-    <a class="gate gate-night" href="https://dotra.itch.io/dotraworld">開始遊玩</a>
+    <div class="enter">
+      <a class="gate gate-night" href="https://dotra.itch.io/dotraworld" aria-describedby="advice">開始遊玩</a>
+      <div class="bubble">
+        <svg viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true"><path d="M44 46C52 18 96 6 150 6c62 0 104 20 104 53s-44 55-106 55c-54 0-94-15-104-41C32 74 16 73 3 66c16-3 30-10 41-20z"/></svg>
+        <p id="advice">建議使用手機<br>或是平板遊玩！</p>
+      </div>
+    </div>
   </div>
   <div class="mobile-art">
     <img src="img/mobile-title.webp" width="1000" height="623" loading="lazy" alt="手機遊戲的標題畫面，有生存戰和音樂戰兩個按鈕">
@@ -67,6 +74,7 @@
 <section class="comic" id="comic">
   <h2>第五次野外採集</h2>
   <div class="comic-main">
+    <button class="read-now" id="readNow">馬上閱讀漫畫！</button>
     <p class="lead">選一話，直接在這裡讀。漫畫由右往左翻。</p>
     <div class="books" id="books"></div>
   </div>
@@ -134,6 +142,6 @@
   <input id="seek" type="range" min="1" value="1" dir="rtl" aria-label="跳到第幾頁">
 </dialog>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

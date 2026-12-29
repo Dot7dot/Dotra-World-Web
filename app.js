@@ -60,6 +60,16 @@ wheel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')by(-1);if(e.key==='A
 swipe(wheel,by)
 schedule()
 
+/* 進入遊戲：先看到手指把按鈕壓下去，再換頁 */
+const gate=document.querySelector('.wheel .gate')
+gate.addEventListener('click',e=>{
+  if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  gate.classList.add('pressed')
+  setTimeout(()=>location.href=gate.href,280)
+})
+addEventListener('pageshow',()=>gate.classList.remove('pressed'))
+
 function swipe(node,go,touchOnly){
   let x=null,y
   node.addEventListener('pointerdown',e=>{if(touchOnly&&e.pointerType==='mouse')return;x=e.clientX;y=e.clientY})
@@ -117,6 +127,7 @@ function flip(n){
   }else{if(page===1)return;page=first(page-1)}
   draw()
 }
+$('readNow').onclick=()=>open(episodes[0],1)
 $('turnNext').onclick=()=>flip(1)
 $('turnPrev').onclick=()=>flip(-1)
 $('close').onclick=()=>$('reader').close()
