@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOTRA WORLD</title>
+<meta name="description" content="DOTRA WORLD 的入口：玩《野外採集課》、讀漫畫《第五次野外採集》、認識住在這裡的角色和生物。">
+<meta name="theme-color" content="#151a52">
+<meta property="og:title" content="DOTRA WORLD">
+<meta property="og:description" content="玩《野外採集課》、讀漫畫《第五次野外採集》。">
+<meta property="og:image" content="https://dotraworld.com/img/shot-1.webp">
+<meta property="og:url" content="https://dotraworld.com/">
+<link rel="canonical" href="https://dotraworld.com/">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=LXGW+Marker+Gothic&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+
+<header class="top">
+  <h1>Dotra World</h1>
+  <nav aria-label="主選單">
+    <a href="#play">遊戲</a>
+    <a href="#comic">漫畫</a>
+    <a href="#sketch">手稿</a>
+    <a href="#world">世界觀</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<section class="wheel" id="play" aria-roledescription="輪播" aria-label="野外採集課遊戲截圖">
+  <div class="disc" aria-hidden="true"></div>
+  <div class="slides" id="slides"></div>
+  <div class="dial">
+    <button class="hand prev" id="prev" aria-label="上一張"><img src="img/hand.png" alt=""></button>
+    <p id="caption" aria-live="off"></p>
+    <button class="hand" id="next" aria-label="下一張"><img src="img/hand.png" alt=""></button>
+  </div>
+  <a class="gate" href="https://play.dotraworld.com/">進入 Dotra World</a>
+  <button class="pause" id="pause" aria-pressed="false">停下轉盤</button>
+</section>
+
+<div class="border" aria-hidden="true"></div>
+
+<section class="mobile" id="mobile">
+  <div class="mobile-text">
+    <h2>遊玩手機遊戲</h2>
+    <p>從漫畫走出來的兩個小遊戲：一個躲盲蟒，一個打爵士鼓。用手機或平板打開瀏覽器就能玩。</p>
+    <a class="gate gate-night" href="https://dotra.itch.io/dotraworld">開始遊玩</a>
+  </div>
+  <div class="mobile-art">
+    <img src="img/mobile-title.webp" width="1000" height="623" loading="lazy" alt="手機遊戲的標題畫面，有生存戰和音樂戰兩個按鈕">
+    <img src="img/mobile-play1.webp" width="1000" height="841" loading="lazy" alt="生存戰：在格子上閃躲盲蟒從四周伸過來的觸角">
+  </div>
+</section>
+
+<section class="comic" id="comic">
+  <h2>第五次野外採集</h2>
+  <div class="comic-main">
+    <p class="lead">選一話，直接在這裡讀。漫畫由右往左翻。</p>
+    <div class="books" id="books"></div>
+  </div>
+</section>
+
+<section class="sketch" id="sketch">
+  <h2>手稿</h2>
+  <div class="sketch-main">
+    <p class="lead">這一區還沒繡好。之後會放上 Dotra World 的手稿。</p>
+    <svg class="unfinished" viewBox="0 0 900 300" role="img" aria-label="三塊還沒繡上圖案的空白繡布">
+      <g fill="none" stroke-width="4" stroke-dasharray="11 9" stroke-linecap="round">
+        <rect x="8" y="8" width="270" height="284"/><rect x="315" y="8" width="270" height="284"/><rect x="622" y="8" width="270" height="284"/>
+        <path d="M80 150c0-50 30-80 65-80s65 30 65 80c-40 14-90 14-130 0zM125 160c2 30-2 60-10 82h60c-8-22-12-52-10-82"/>
+        <path d="M400 215c-22-60 0-110 50-110s72 50 50 110c-30 16-70 16-100 0zM428 108c-6-40-46-46-52-22s22 26 24 8M472 108c6-40 46-46 52-22s-22 26-24 8M425 155h12M463 155h12"/>
+        <path d="M680 220c0-60 34-100 82-100s74 34 74 66-28 50-54 44-34-46-8-50 26 26 12 26M680 220h160M680 220c-10-26-14-54-4-84M668 124a9 9 0 1 0 18 0 9 9 0 1 0-18 0"/>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<div class="border" aria-hidden="true"></div>
+
+<section class="world" id="world">
+  <h2>世界觀</h2>
+  <div class="cast">
+    <figure class="c-sagupa">
+      <img src="img/sagupa.webp" width="1100" height="1030" loading="lazy" alt="莎古帕：粉紫色長髮、兩支長角往左右伸直，肩上掛著一隻紅色的生物">
+      <figcaption><h3>莎古帕</h3><p>她的角感知叫「空氣的心情」，透過空氣就能感受到生物的情緒。她比牙卡美更早爬上大奇異鳥遺跡，兩人就在那裡認識。</p></figcaption>
+    </figure>
+    <figure class="c-yakame">
+      <img src="img/yakame.webp" width="813" height="750" loading="lazy" alt="牙卡美在綠濕林裡採到雷神菇的彩色漫畫">
+      <figcaption><h3>牙卡美</h3><p>十六歲，全校第一名。外表酷酷的，其實很容易被分數影響情緒。他的角感知叫「他人的目光」，一定範圍內有誰在看，他都感覺得到。</p></figcaption>
+    </figure>
+    <figure class="c-tiger">
+      <img src="img/tiger.webp" width="931" height="517" loading="lazy" alt="鰓虎浮在水面上，張著鋸齒般的笑嘴">
+      <figcaption><h3>鰓虎</h3><p>睡在鰓虎沼澤的水面下。腳步一快，牠就會循著水紋浮上來。上下兩排三角形的牙齒交錯相扣，遠看總像在笑。</p></figcaption>
+    </figure>
+    <figure class="c-bax">
+      <img src="img/bax.webp" width="749" height="884" loading="lazy" alt="八克斯戴著有角的帽子，肩上停著人馬蟲，手裡捧著罐子">
+      <figcaption><h3>八克斯</h3><p>動物學家，說話慢吞吞的，常常停頓。她肩上的是人馬蟲，罐子裡的是泥地步甲蟲。植物學家哈克斯是她弟弟。</p></figcaption>
+    </figure>
+    <figure class="c-wentuo">
+      <img src="img/wentuo.webp" width="660" height="532" loading="lazy" alt="蚊鴕把細長的嘴戳到一個人的頭上">
+      <figcaption><h3>蚊鴕</h3><p>常在林徑和草坡散步，把細長的嘴探進草叢裡。想靠近得慢慢來，跑步的聲音會嚇得牠拔腿就逃。</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="foot-name" lang="en">Dotra World</p>
+  <p>點點實驗室</p>
+</footer>
+
+<dialog class="reader" id="reader" aria-label="漫畫閱讀器">
+  <div class="reader-bar">
+    <div class="tabs" id="tabs"></div>
+    <p id="count" aria-live="polite"></p>
+    <button id="close">關上</button>
+  </div>
+  <div class="spread" id="spread"></div>
+  <button class="turn turn-next" id="turnNext" aria-label="下一頁"><img src="img/hand.png" alt=""></button>
+  <button class="turn turn-prev" id="turnPrev" aria-label="上一頁"><img src="img/hand.png" alt=""></button>
+  <input id="seek" type="range" min="1" value="1" dir="rtl" aria-label="跳到第幾頁">
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
