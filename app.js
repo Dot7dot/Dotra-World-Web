@@ -1,6 +1,14 @@
 const $=id=>document.getElementById(id)
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
 
+/* ── 流量偵測（Umami）。被擋掉或還沒載入時什麼都不做，不影響網站。
+   once：同一次進站只記一次，省免費額度。 ── */
+const track=(name,data)=>{try{window.umami?.track(name,data)}catch{}}
+const seen=new Set()
+const once=(name,data)=>{const k=name+JSON.stringify(data??'');if(!seen.has(k)){seen.add(k);track(name,data)}}
+for(const a of document.querySelectorAll('.top nav a'))a.addEventListener('click',()=>track('選單：'+a.textContent))
+document.querySelector('.gate-night').addEventListener('click',()=>track('開始遊玩手機遊戲'))
+
 /* ── 遊戲截圖轉盤。要換圖：改這張表，圖放在 img/。 ── */
 const shots=[
   ['shot-1','藍苔森林巨岩頂上的小屋'],
@@ -46,7 +54,7 @@ function schedule(){
   $('pause').setAttribute('aria-pressed',stopped)
   $('caption').setAttribute('aria-live',stopped?'polite':'off')
 }
-const by=n=>{turn(now+n);schedule()}
+const by=n=>{turn(now+n);schedule();once('手動翻輪播')}
 $('prev').onclick=()=>by(-1)
 $('next').onclick=()=>by(1)
 $('pause').onclick=()=>{stopped=!stopped;schedule()}
@@ -63,6 +71,7 @@ schedule()
 /* 進入遊戲：先看到手指把按鈕壓下去，再換頁 */
 const gate=document.querySelector('.wheel .gate')
 gate.addEventListener('click',e=>{
+  track('進入 Dotra World')
   if(e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
   e.preventDefault()
   gate.classList.add('pressed')
@@ -104,6 +113,8 @@ const shown=()=>wide.matches&&page>1&&page<ep.pages?[page,page+1]:[page]
 function draw(){
   page=first(Math.min(Math.max(page,1),ep.pages))
   const list=shown()
+  once('打開漫畫',{話:ep.id})
+  if(list.at(-1)===ep.pages)once('讀完漫畫',{話:ep.id})
   $('spread').replaceChildren(...list.map(n=>el('img',{src:src(ep,n),alt:`${ep.name} 第 ${n} 頁`,draggable:false})))
   $('count').textContent=`${list.join('、')} / ${ep.pages} 頁`
   $('seek').max=ep.pages;$('seek').value=page
@@ -127,7 +138,7 @@ function flip(n){
   }else{if(page===1)return;page=first(page-1)}
   draw()
 }
-$('readNow').onclick=()=>open(episodes[0],1)
+$('readNow').onclick=()=>{track('馬上閱讀漫畫');open(episodes[0],1)}
 $('turnNext').onclick=()=>flip(1)
 $('turnPrev').onclick=()=>flip(-1)
 $('close').onclick=()=>$('reader').close()
