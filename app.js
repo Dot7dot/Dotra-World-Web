@@ -3,22 +3,21 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 
 /* ── 遊戲截圖轉盤。要換圖：改這張表，圖放在 img/。 ── */
 const shots=[
-  ['shot-1','藍苔森林巨岩頂上的小屋','thor'],
-  ['shot-2','把受傷的神秘生物裝進瓶子','ghost'],
-  ['shot-3','大奇異鳥遺跡','mobi'],
-  ['shot-4','岩磨沙漠的休息站','twohead'],
-  ['shot-5','闖進盲蟒的地盤','purple'],
-  ['shot-6','水晶螺聚在水邊','slippery'],
-  ['shot-7','對鰓虎丟出墨比蘑菇','white'],
-  ['shot-8','岩磨沙漠的入口','froghand']
+  ['shot-1','藍苔森林巨岩頂上的小屋'],
+  ['shot-2','把受傷的神秘生物裝進瓶子'],
+  ['shot-3','大奇異鳥遺跡'],
+  ['shot-4','岩磨沙漠的休息站'],
+  ['shot-5','闖進盲蟒的地盤'],
+  ['shot-6','水晶螺聚在水邊'],
+  ['shot-7','對鰓虎丟出墨比蘑菇'],
+  ['shot-8','岩磨沙漠的入口']
 ]
 const STEP=24.4,N=shots.length
 const wheel=document.querySelector('.wheel')
-const slides=shots.map(([file,text,charm],i)=>{
+const slides=shots.map(([file,text])=>{
   const s=el('div',{className:'slide'},
     el('img',{src:`img/${file}.webp`,alt:text,width:1280,height:720,draggable:false}),
-    el('i',{className:'spoke'}),
-    el('i',{className:'charm'},el('img',{src:`img/m-${charm}.webp`,alt:''})))
+    el('i',{className:'spoke'}))
   $('slides').append(s)
   return s
 })

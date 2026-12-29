@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=LXGW+Marker+Gothic&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
@@ -40,7 +40,13 @@
     <p id="caption" aria-live="off"></p>
     <button class="hand" id="next" aria-label="下一張"><img src="img/hand.png" alt=""></button>
   </div>
-  <a class="gate" href="https://play.dotraworld.com/">進入 Dotra World</a>
+  <div class="enter">
+    <a class="gate" href="https://play.dotraworld.com/" aria-describedby="devices">進入 Dotra World</a>
+    <div class="bubble">
+      <svg viewBox="0 0 260 120" preserveAspectRatio="none" aria-hidden="true"><path d="M44 46C52 18 96 6 150 6c62 0 104 20 104 53s-44 55-106 55c-54 0-94-15-104-41C32 74 16 73 3 66c16-3 30-10 41-20z"/></svg>
+      <p id="devices">手機、平板、<br>電腦都能玩！</p>
+    </div>
+  </div>
   <button class="pause" id="pause" aria-pressed="false">停下轉盤</button>
 </section>
 
@@ -100,11 +106,11 @@
     </figure>
     <figure class="c-bax">
       <img src="img/bax.webp" width="749" height="884" loading="lazy" alt="八克斯戴著有角的帽子，肩上停著人馬蟲，手裡捧著罐子">
-      <figcaption><h3>八克斯</h3><p>動物學家，說話慢吞吞的，常常停頓。她肩上的是人馬蟲，罐子裡的是泥地步甲蟲。植物學家哈克斯是她弟弟。</p></figcaption>
+      <figcaption><h3>八克斯</h3><p>動物學家，說話慢吞吞的，常常停頓。她肩上的是人馬蟲，罐子裡的是泥地步甲蟲。</p></figcaption>
     </figure>
-    <figure class="c-wentuo">
-      <img src="img/wentuo.webp" width="660" height="532" loading="lazy" alt="蚊鴕把細長的嘴戳到一個人的頭上">
-      <figcaption><h3>蚊鴕</h3><p>常在林徑和草坡散步，把細長的嘴探進草叢裡。想靠近得慢慢來，跑步的聲音會嚇得牠拔腿就逃。</p></figcaption>
+    <figure class="c-hux">
+      <img src="img/hux.webp" width="1100" height="1097" loading="lazy" alt="哈克斯的設定稿：戴眼罩、紅色辮子，背著透明的生態背包，四周是紅筆畫的手套、靴子和背包細節">
+      <figcaption><h3>哈克斯</h3><p>植物學家，講話又快又興奮，和慢吞吞的姐姐八克斯剛好相反。他背後的透明背包裡裝著植物。</p></figcaption>
     </figure>
   </div>
 </section>
@@ -128,6 +134,6 @@
   <input id="seek" type="range" min="1" value="1" dir="rtl" aria-label="跳到第幾頁">
 </dialog>
 
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>
