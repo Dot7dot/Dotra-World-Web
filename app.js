@@ -6,25 +6,55 @@ const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(t
 const track=(name,data)=>{try{window.umami?.track(name,data)}catch{}}
 const seen=new Set()
 const once=(name,data)=>{const k=name+JSON.stringify(data??'');if(!seen.has(k)){seen.add(k);track(name,data)}}
-for(const a of document.querySelectorAll('.top nav a'))a.addEventListener('click',()=>track('選單：'+a.textContent))
+for(const a of document.querySelectorAll('.top nav a')){const name='選單：'+a.textContent;a.addEventListener('click',()=>track(name))}
 document.querySelector('.gate-night').addEventListener('click',()=>track('開始遊玩手機遊戲'))
+for(const a of document.querySelectorAll('.ig'))a.addEventListener('click',()=>track('追蹤 IG：'+a.querySelector('b').textContent))
 
-/* ── 遊戲截圖轉盤。要換圖：改這張表，圖放在 img/。 ── */
+/* ── 語言。index.html 裡寫中文，英文寫在同一個標籤的 data-en；
+   屬性的英文寫在 data-en-屬性名（例如 data-en-alt）。這支程式裡的字用 L('中文','English')。
+   網址加 ?lang=en 可以直接開英文版，其次是上次選的語言，都沒有就是中文。 ── */
+let en=false
+const L=(zh,english)=>en?english:zh
+const words=[]
+for(const e of document.querySelectorAll('*'))for(const {name,value} of [...e.attributes]){
+  if(name==='data-en')words.push([e,'',e.innerHTML,value])
+  else if(name.startsWith('data-en-')){const at=name.slice(8);words.push([e,at,e.getAttribute(at),value])}
+}
+function speak(to){
+  en=to==='en'
+  document.documentElement.lang=en?'en':'zh-Hant-TW'
+  for(const [e,at,zh,english] of words){if(at)e.setAttribute(at,L(zh,english));else e.innerHTML=L(zh,english)}
+  for(const b of $('lang').children)b.setAttribute('aria-pressed',b.value===to)
+}
+const LANG='dotra-world-lang',query=new URLSearchParams(location.search)
+let saved
+try{saved=localStorage.getItem(LANG)}catch{}
+speak([query.get('lang'),saved].find(v=>v==='zh'||v==='en')??'zh')
+$('lang').addEventListener('click',e=>{
+  const to=e.target.closest('button')?.value
+  if(!to||to===(en?'en':'zh'))return
+  speak(to);turn(now);schedule();shelve();if($('reader').open)draw()
+  try{localStorage.setItem(LANG,to)}catch{}
+  if(query.has('lang')){query.set('lang',to);history.replaceState(null,'','?'+query+location.hash)}
+  once('切換語言',{語言:to==='en'?'英文':'中文'})
+})
+
+/* ── 遊戲截圖轉盤。要換圖：改這張表，圖放在 img/。[檔名, 中文, 英文] ── */
 const shots=[
-  ['shot-1','藍苔森林巨岩頂上的小屋'],
-  ['shot-2','把受傷的神秘生物裝進瓶子'],
-  ['shot-3','大奇異鳥遺跡'],
-  ['shot-4','岩磨沙漠的休息站'],
-  ['shot-5','闖進盲蟒的地盤'],
-  ['shot-6','水晶螺聚在水邊'],
-  ['shot-7','對鰓虎丟出墨比蘑菇'],
-  ['shot-8','岩磨沙漠的入口']
+  ['shot-1','藍苔森林巨岩頂上的小屋','A hut atop Bluemoss Forest’s giant rock'],
+  ['shot-2','把受傷的神秘生物裝進瓶子','A hurt, strange creature, safe in a jar'],
+  ['shot-3','大奇異鳥遺跡','The Great Kiwi Ruins'],
+  ['shot-4','岩磨沙漠的休息站','The rest stop in Grindstone Desert'],
+  ['shot-5','闖進盲蟒的地盤','Into the Blind Python’s territory'],
+  ['shot-6','水晶螺聚在水邊','Crystal Snails at the water’s edge'],
+  ['shot-7','對鰓虎丟出墨比蘑菇','A Mobi Mushroom flies at the Gill Tiger'],
+  ['shot-8','岩磨沙漠的入口','The way into Grindstone Desert']
 ]
 const STEP=24.4,N=shots.length
 const wheel=document.querySelector('.wheel')
-const slides=shots.map(([file,text])=>{
+const slides=shots.map(([file])=>{
   const s=el('div',{className:'slide'},
-    el('img',{src:`img/${file}.webp`,alt:text,width:1280,height:720,draggable:false}),
+    el('img',{src:`img/${file}.webp`,width:1280,height:720,draggable:false}),
     el('i',{className:'spoke'}))
   $('slides').append(s)
   return s
@@ -40,8 +70,9 @@ function turn(to){
     s.style.visibility=Math.abs(d)>2?'hidden':''
     s.classList.toggle('now',!d)
     s.setAttribute('aria-hidden',d?'true':'false')
+    s.firstChild.alt=L(shots[i][1],shots[i][2])
   })
-  $('caption').textContent=shots[now][1]
+  $('caption').textContent=L(shots[now][1],shots[now][2])
 }
 turn(0)
 
@@ -50,7 +81,7 @@ let stopped=calm.matches,hover=false,timer
 function schedule(){
   clearTimeout(timer)
   if(!stopped)timer=setTimeout(()=>{if(!hover&&!document.hidden&&!$('reader').open)turn(now+1);schedule()},5500)
-  $('pause').textContent=stopped?'讓轉盤自己轉':'停下轉盤'
+  $('pause').textContent=stopped?L('讓轉盤自己轉','Let the wheel spin'):L('停下轉盤','Stop the wheel')
   $('pause').setAttribute('aria-pressed',stopped)
   $('caption').setAttribute('aria-live',stopped?'polite':'off')
 }
@@ -92,9 +123,9 @@ function swipe(node,go,touchOnly){
 
 /* ── 漫畫。新增一話：圖放 comic/編號/1.webp 起，在這裡加一行。 ── */
 const episodes=[
-  {id:1,name:'第一話　牙卡美',pages:19,spine:'#f45f58'},
-  {id:2,name:'第二話　陷阱',pages:18,spine:'#17615f'},
-  {id:3,name:'第三話　演習',pages:24,spine:'#262e8a'}
+  {id:1,name:'第一話　牙卡美',en:'Chapter 1: Yakame',pages:19,spine:'#f45f58'},
+  {id:2,name:'第二話　陷阱',en:'Chapter 2: The Trap',pages:18,spine:'#17615f'},
+  {id:3,name:'第三話　演習',en:'Chapter 3: The Drill',pages:24,spine:'#262e8a'}
 ]
 let ep=episodes[0],page=1
 const wide=matchMedia('(min-width:801px) and (min-aspect-ratio:1/1)')
@@ -102,11 +133,21 @@ const src=(e,n)=>`comic/${e.id}/${n}.webp`
 for(const e of episodes){
   const book=el('button',{className:'book',onclick:()=>open(e,1)},
     el('span',{className:'cover'},el('img',{src:`comic/${e.id}/cover.webp`,alt:'',loading:'lazy'})),
-    el('b',{textContent:e.name}),el('span',{className:'pages',textContent:`${e.pages} 頁`}))
+    el('b'),el('span',{className:'pages'}))
   book.style.setProperty('--spine',e.spine)
   $('books').append(book)
-  $('tabs').append(el('button',{textContent:e.name.split('　')[0],onclick:()=>open(e,1)}))
+  $('tabs').append(el('button',{onclick:()=>open(e,1)}))
 }
+// 書名、頁數和閱讀器的分頁，照目前語言寫上去
+function shelve(){
+  episodes.forEach((e,i)=>{
+    const book=$('books').children[i]
+    book.querySelector('b').textContent=L(e.name,e.en)
+    book.querySelector('.pages').textContent=L(`${e.pages} 頁`,`${e.pages} pages`)
+    $('tabs').children[i].textContent=L(e.name.split('　')[0],`Ch. ${e.id}`)
+  })
+}
+shelve()
 // 寬螢幕：第 1 頁單獨，之後 2-3、4-5 兩頁一起
 const first=n=>wide.matches&&n>1?n-n%2:n
 const shown=()=>wide.matches&&page>1&&page<ep.pages?[page,page+1]:[page]
@@ -115,13 +156,13 @@ function draw(){
   const list=shown()
   once('打開漫畫',{話:ep.id})
   if(list.at(-1)===ep.pages)once('讀完漫畫',{話:ep.id})
-  $('spread').replaceChildren(...list.map(n=>el('img',{src:src(ep,n),alt:`${ep.name} 第 ${n} 頁`,draggable:false})))
-  $('count').textContent=`${list.join('、')} / ${ep.pages} 頁`
+  $('spread').replaceChildren(...list.map(n=>el('img',{src:src(ep,n),alt:L(`${ep.name} 第 ${n} 頁`,`${ep.en}, page ${n}`),draggable:false})))
+  $('count').textContent=L(`${list.join('、')} / ${ep.pages} 頁`,`${list.join('–')} / ${ep.pages}`)
   $('seek').max=ep.pages;$('seek').value=page
   $('turnPrev').disabled=page===1
   const last=list.at(-1)===ep.pages
   $('turnNext').disabled=last&&ep===episodes.at(-1)
-  $('turnNext').setAttribute('aria-label',last?'下一話':'下一頁')
+  $('turnNext').setAttribute('aria-label',last?L('下一話','Next chapter'):L('下一頁','Next page'))
   ;[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',episodes[i]===ep))
   for(const n of [list.at(-1)+1,list.at(-1)+2])if(n<=ep.pages)new Image().src=src(ep,n)
   history.replaceState(null,'',`#comic-${ep.id}-${page}`)
