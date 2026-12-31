@@ -169,9 +169,24 @@ function draw(){
 }
 function open(e,n){
   ep=e;page=n;draw()
-  if(!$('reader').open){$('reader').showModal();document.documentElement.style.overflow='hidden'}
+  if(!$('reader').open){$('reader').showModal();document.documentElement.style.overflow='hidden';guide()}
 }
+/* 這個瀏覽器第一次打開漫畫：蓋上左右翻頁的指引。照著按、滑、按方向鍵或「知道了」都會收起來。 */
+const GUIDE='dotra-comic-guide'
+let guided=false
+try{guided=!!localStorage.getItem(GUIDE)}catch{}
+function guide(){
+  if(guided)return
+  guided=true
+  try{localStorage.setItem(GUIDE,'1')}catch{}
+  $('guide').hidden=false
+  $('guideOk').focus()
+}
+$('guideNext').onclick=()=>flip(1)
+$('guidePrev').onclick=()=>flip(-1)
+$('guideOk').onclick=()=>{$('guide').hidden=true}
 function flip(n){
+  $('guide').hidden=true
   if(n>0){
     const last=shown().at(-1)
     if(last<ep.pages)page=last+1
@@ -183,16 +198,18 @@ $('readNow').onclick=()=>{track('馬上閱讀漫畫');open(episodes[0],1)}
 $('turnNext').onclick=()=>flip(1)
 $('turnPrev').onclick=()=>flip(-1)
 $('close').onclick=()=>$('reader').close()
-$('reader').addEventListener('close',()=>{document.documentElement.style.overflow='';history.replaceState(null,'','#comic')})
+$('reader').addEventListener('close',()=>{$('guide').hidden=true;document.documentElement.style.overflow='';history.replaceState(null,'','#comic')})
 $('seek').oninput=e=>{page=+e.target.value;draw()}
 $('reader').addEventListener('keydown',e=>{
   if(e.target===$('seek'))return
   if(e.key==='ArrowLeft'||e.key===' '&&e.target===$('reader'))flip(1)
   if(e.key==='ArrowRight')flip(-1)
 })
-swipe($('spread'),n=>flip(-n),true)          // 由右往左翻：手指往右撥是下一頁
-$('spread').addEventListener('click',e=>{     // 點左半邊往下翻，右半邊往回翻
-  if(e.pointerType==='mouse')flip(e.clientX<innerWidth/2?1:-1)
+let swiped=0
+for(const part of [$('spread'),$('guide')])swipe(part,n=>{swiped=Date.now();flip(-n)},true)  // 由右往左翻：手指往右撥是下一頁
+$('spread').addEventListener('click',e=>{     // 點左半邊往下翻，右半邊往回翻；放大看細節時和剛撥完時不算
+  if((window.visualViewport?.scale??1)>1.01||Date.now()-swiped<400)return
+  flip(e.clientX<innerWidth/2?1:-1)
 })
 wide.addEventListener('change',()=>{if($('reader').open)draw()})
 const deep=location.hash.match(/^#comic-(\d+)-(\d+)$/)

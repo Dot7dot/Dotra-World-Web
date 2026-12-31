@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jacquard+24&family=LXGW+Marker+Gothic&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="192130a9-973f-47ab-b52e-4f073ba0017b" data-domains="dotraworld.com" data-exclude-hash="true"></script>
 </head>
 <body>
@@ -118,12 +118,12 @@
       <figcaption><h3 data-en="Gill Tiger">鰓虎</h3><p data-en="It sleeps beneath the surface of the Gill Tiger Marsh. Walk too fast and it rises, following the ripples. Its two rows of triangular teeth lock together, so from a distance it always seems to be smiling.">睡在鰓虎沼澤的水面下。腳步一快，牠就會循著水紋浮上來。上下兩排三角形的牙齒交錯相扣，遠看總像在笑。</p></figcaption>
     </figure>
     <figure class="c-bax">
-      <img src="img/bax.webp" width="749" height="884" loading="lazy" alt="八克斯戴著有角的帽子，肩上停著人馬蟲，手裡捧著罐子" data-en-alt="Bax in a horned hat, with a Centaur Bug on her shoulder and a jar in her hands">
-      <figcaption><h3 data-en="Bax">八克斯</h3><p data-en="A zoologist who talks very slowly, with plenty of pauses. That’s a Centaur Bug on her shoulder and a Mudrunner Beetle in her jar.">動物學家，說話慢吞吞的，常常停頓。她肩上的是人馬蟲，罐子裡的是泥地步甲蟲。</p></figcaption>
+      <img src="img/bax.webp" width="749" height="884" loading="lazy" alt="八克斯戴著有角的帽子，肩上停著人馬蟲，手裡捧著罐子" data-en-alt="Bux in a horned hat, with a Centaur Bug on her shoulder and a jar in her hands">
+      <figcaption><h3 data-en="Bux">八克斯</h3><p data-en="A zoologist who talks very slowly, with plenty of pauses. That’s a Centaur Bug on her shoulder and a Mudrunner Beetle in her jar.">動物學家，說話慢吞吞的，常常停頓。她肩上的是人馬蟲，罐子裡的是泥地步甲蟲。</p></figcaption>
     </figure>
     <figure class="c-hux">
       <img src="img/hux.webp" width="1100" height="1097" loading="lazy" alt="哈克斯的設定稿：戴眼罩、紅色辮子，背著透明的生態背包，四周是紅筆畫的手套、靴子和背包細節" data-en-alt="Character sheet of Hux: a visor over his eyes, red braids and a clear terrarium backpack, surrounded by details of his gloves, boots and backpack drawn in red">
-      <figcaption><h3 data-en="Hux">哈克斯</h3><p data-en="A botanist who talks fast and excitedly, the exact opposite of his slow-spoken older sister, Bax. The clear backpack he wears is full of plants.">植物學家，講話又快又興奮，和慢吞吞的姐姐八克斯剛好相反。他背後的透明背包裡裝著植物。</p></figcaption>
+      <figcaption><h3 data-en="Hux">哈克斯</h3><p data-en="A botanist who talks fast and excitedly, the exact opposite of his slow-spoken older sister, Bux. The clear backpack he wears is full of plants.">植物學家，講話又快又興奮，和慢吞吞的姐姐八克斯剛好相反。他背後的透明背包裡裝著植物。</p></figcaption>
     </figure>
   </div>
 </section>
@@ -164,11 +164,16 @@
     <button id="close" data-en="Close">關上</button>
   </div>
   <div class="spread" id="spread"></div>
+  <div class="guide" id="guide" role="group" aria-label="怎麼翻頁" data-en-aria-label="How to turn pages" hidden>
+    <button id="guideNext"><img src="img/hand.png" alt=""><span data-en="Press the left side">按左邊</span><b data-en="Next page">下一頁</b></button>
+    <button id="guidePrev"><img src="img/hand.png" alt=""><span data-en="Press the right side">按右邊</span><b data-en="Previous page">上一頁</b></button>
+    <button class="gate" id="guideOk" data-en="Got it">知道了</button>
+  </div>
   <button class="turn turn-next" id="turnNext" aria-label="下一頁" data-en-aria-label="Next page"><img src="img/hand.png" alt=""></button>
   <button class="turn turn-prev" id="turnPrev" aria-label="上一頁" data-en-aria-label="Previous page"><img src="img/hand.png" alt=""></button>
   <input id="seek" type="range" min="1" value="1" dir="rtl" aria-label="跳到第幾頁" data-en-aria-label="Jump to page">
 </dialog>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

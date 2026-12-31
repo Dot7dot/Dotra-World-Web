@@ -143,6 +143,20 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:32p
 .turn-next{left:12px}.turn-next img{transform:scaleX(-1)}
 .turn-prev{right:12px}
 .turn:disabled{visibility:hidden}
+/* 第一次打開漫畫的指引：左右兩區，各自就是翻頁的按鈕 */
+.reader-bar{grid-area:1/1}.spread{grid-area:2/1}#seek{grid-area:3/1}
+.guide{grid-area:2/1/4/2;position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr}
+.guide[hidden]{display:none}
+.guide>button:not(.gate){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 72px;color:var(--night);background:rgb(244 95 88/.88)}
+.guide>#guidePrev{color:#fff;background:url(img/stitch.png) repeat-y 0 0/7px 7px,rgb(38 46 138/.88)}
+.guide>button:not(.gate):focus-visible{outline-offset:-8px}
+.guide img{width:clamp(96px,11vw,150px);margin-bottom:14px;animation:nudge 1s ease-in-out 4}
+#guideNext img{--flip:-1;transform:scaleX(-1)}
+.guide b{font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.2}
+.guide .gate{position:absolute;left:50%;bottom:clamp(40px,9vh,88px);transform:translateX(-50%);white-space:nowrap;background:var(--gold)}
+.guide .gate:hover,.guide .gate:focus-visible{background:#fff}
+.guide:not([hidden])~.turn{visibility:hidden}
+@keyframes nudge{50%{transform:scaleX(var(--flip,1)) translateX(12px)}}
 #seek{width:min(680px,calc(100% - 40px));margin:12px auto 16px;accent-color:var(--gold);height:24px}
 
 /* 英文書名比較長，直排時縮小，不超過旁邊的書 */
@@ -175,9 +189,10 @@ footer{display:flex;justify-content:space-between;align-items:center;padding:32p
   .turn{top:auto;bottom:44px}.turn img{width:64px}
   .reader-bar{flex-wrap:wrap;gap:4px 12px;padding:8px 12px}.tabs button{padding:6px 8px}
   .spread{align-items:center}.spread img{width:100%;height:auto;max-height:100%}
+  .guide b{font-size:30px}:lang(en) .guide b{font-size:24px}
   .reader[open]{padding-bottom:0}#seek{margin-top:84px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media(max-width:400px){:lang(en) .wheel .gate{font-size:17px;padding:18px 14px}}
 @media(max-width:350px){.wheel .gate,.mobile .gate{font-size:17px;padding:16px 14px}:lang(en) .wheel .gate{font-size:16px;padding:16px 8px}.enter .ig{gap:7px;padding:12px 10px;font-size:16px}.ig img{width:32px}.follow .bubble{width:106px}.follow .bubble p{font-size:14px;padding-left:18px}:lang(en) .follow .bubble p{font-size:13px}.bubble,.mobile .bubble{width:134px}.top nav a{padding:5px 8px}.top nav a+a{padding-left:15px}.bubble p{font-size:14px}}
-@media(max-width:360px){:lang(en) .top nav a{font-size:15px;padding:5px 5px}:lang(en) .top nav a+a{padding-left:12px}:lang(en) .dial p{font-size:15px}}
+@media(max-width:360px){:lang(en) .top nav a{font-size:15px;padding:5px 5px}:lang(en) .top nav a+a{padding-left:12px}:lang(en) .dial p{font-size:15px}:lang(en) .guide b{font-size:20px}:lang(en) .guide span{font-size:15px}}
